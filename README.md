@@ -80,12 +80,29 @@ curl -X POST http://localhost:3000/wallet/transfer \
 
 ## Testing
 
-The project includes unit tests covering happy paths, edge cases, and concurrency scenarios.
+Comprehensive unit tests cover mathematical accuracy and concurrency.
 
 ```bash
 # Run unit tests
 npm run test
 ```
+
+# Run tests with coverage report
+npm run test:cov
+```
+
+## API Overview
+
+### Wallet Operations
+
+- `POST /wallet`: Create a new user wallet.
+- `GET /wallet/:id/balance`: Fetch current balance.
+- `POST /wallet/transfer`: Transfer funds (requires `x-idempotency-key` header).
+- `GET /wallet/:id/transactions`: View transaction history.
+
+### Interest Accrual
+
+Automated via Cron job at midnight daily. Can also be triggered manually via `InterestService`.
 
 ## Architecture Notes
 
