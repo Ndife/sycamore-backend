@@ -37,7 +37,6 @@ export class IdempotencyInterceptor implements NestInterceptor {
 
     try {
       // Try to set the key with NX (only if not exists)
-      // Returns 'OK' if set successfully, null if key already exists
       const result = await this.redis.set(key, 'processing', 'EX', 86400, 'NX');
 
       if (!result) {
@@ -46,10 +45,9 @@ export class IdempotencyInterceptor implements NestInterceptor {
         );
       }
 
-      // Handle the request and clean up the key after completion
       return next.handle().pipe(
         tap(() => {
-          // Mark as completed instead of deleting to prevent replay attacks
+          // Mark as completed. Do not delete to prevent replay attacks.
           this.redis
             .set(key, 'completed', 'EX', 86400)
             .catch((error: Error) => {
