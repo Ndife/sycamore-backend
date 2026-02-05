@@ -14,6 +14,7 @@ import { TransactionLog } from './transaction-log.entity';
 @Table({
   tableName: 'wallets',
   timestamps: true,
+  underscored: true,
 })
 export class Wallet extends Model<Wallet, Partial<Wallet>> {
   @PrimaryKey
